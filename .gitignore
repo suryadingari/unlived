@@ -1,0 +1,77 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.env
+*.env.*
+!.env.example
+.envrc
+.envrc.*
+.secrets/
+secrets/
+.npmrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+*.sql
+*.sql.gz
+*.dump
+*.backup
+*.bak
+*.sqlite*
+*.db
+*.pgdump
+*.zip
+*.tar*
+
+# Frontend
+node_modules/
+dist/
+.vite/
+build/
+coverage/
+.coverage*
+htmlcov/
+.cache/
+.mypy_cache/
+.tox/
+env/
+ENV/
+*.egg-info/
+*.tsbuildinfo
+test-results/
+playwright-report/
+blob-report/
+*.trace
+*.har
+*.log.*
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Private planning and event materials
+/.internal/
