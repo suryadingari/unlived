@@ -58,12 +58,11 @@ import { Scenery } from "./Scenery";
 import { Lifestyle } from "./Lifestyle";
 import { Goals, GoalPage, GoalForm } from "./Goals";
 import "@fontsource-variable/manrope";
+import { Journal } from "./Journal";
 import "./style.css";
 const upcoming = [
   ["planner", "Daily Planner", CalendarDays],
-  ["journal", "Activity Journal", BookOpen],
   ["twin", "Goal Digital Twin", Network],
-  ["debt", "Procrastination Debt", Hourglass],
   ["simulator", "Future Simulator", Orbit],
   ["future", "Future Self", Telescope],
   ["recovery", "AI Recovery Agent", Bot],
@@ -372,6 +371,14 @@ function Workspace({ user }: { user: User }) {
             <Target />
             My Goals
           </NavLink>
+          <NavLink to="/journal">
+            <BookOpen />
+            Activity Journal
+          </NavLink>
+          <NavLink to="/debt">
+            <Hourglass />
+            Procrastination Debt
+          </NavLink>
           <small>Coming soon</small>
           {upcoming.map(([path, label, Icon]) => (
             <NavLink key={path} to={"/" + path}>
@@ -440,6 +447,8 @@ function Workspace({ user }: { user: User }) {
                 }
               />
             ))}
+            <Route path="/journal" element={<Journal />} />
+            <Route path="/debt" element={<Journal debt />} />
             <Route path="/goals" element={<Goals />} />
             <Route path="/goals/new" element={<GoalForm />} />
             <Route path="/goals/:id" element={<GoalPage key={pathname} />} />

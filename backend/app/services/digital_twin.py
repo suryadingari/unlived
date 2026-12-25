@@ -86,7 +86,7 @@ def load(db: Session, user_id: int, gid: UUID) -> Twin:
         goals.require(goal.status in ("active", "completed"),
                       "Analysis requires a confirmed, non-archived goal")
         milestones = goals.rows(db, Milestone, goal)
-        tasks = [Work(t.key, t.milestone_key, t.title, t.estimated_minutes, t.priority, t.status)
+        tasks = [Work(t.key, t.milestone_key, t.title, t.estimated_minutes, t.priority, t.status, t.credited_minutes)
                  for t in goals.rows(db, Task, goal)]
         links = [(d.requires_key, d.task_key) for d in db.scalars(
             select(TaskDependency).filter_by(goal_id=gid))]

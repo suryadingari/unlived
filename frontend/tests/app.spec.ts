@@ -163,6 +163,8 @@ test("mobile navigation and responsive forms", async ({ page: p }) => {
     "/goals/new",
     "/profile?step=1",
     "/settings",
+    "/journal",
+    "/debt",
     "/planner",
   ]) {
     await p.goto(path);
@@ -173,4 +175,28 @@ test("mobile navigation and responsive forms", async ({ page: p }) => {
     ).toBeLessThanOrEqual(390);
   }
   await expect(p.locator("main").getByText("Coming soon")).toBeVisible();
+});
+
+test("journal saves a delay, shows debt and credits recovery", async ({
+  page: p,
+}) => {
+  await goal(p);
+  await btn(p, "Generate with Sarvam").click();
+  await btn(p, "Confirm plan").click();
+  await btn(p, "Activate goal").click();
+  await expect(p.getByText("My Goals / active")).toBeVisible();
+  await p.goto("/journal");
+  await p.getByLabel("Outcome").selectOption("postponed");
+  await p.getByLabel("What got in the way?").selectOption("distraction");
+  await btn(p, "Save activity").click();
+  await expect(p.getByText(/Possible procrastination/)).toBeVisible();
+  await p.goto("/debt");
+  await expect(p.getByText(/extra per day/)).toBeVisible();
+  await p.goto("/journal");
+  await p.getByLabel("Outcome").selectOption("completed");
+  await p.getByLabel("Actual minutes").fill("20");
+  await btn(p, "Save activity").click();
+  await expect(p.getByText(/20m spent/)).toBeVisible();
+  await p.goto("/debt");
+  await expect(p.getByText("No outstanding effort recorded.")).toBeVisible();
 });

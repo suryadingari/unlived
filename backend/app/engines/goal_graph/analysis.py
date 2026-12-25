@@ -16,10 +16,11 @@ class Work:
     estimated_minutes: int
     priority: int
     status: State
+    credited_minutes: int = 0
 
     @property
     def remaining(self) -> int:
-        return 0 if self.status == "completed" else self.estimated_minutes
+        return 0 if self.status == "completed" else self.estimated_minutes - self.credited_minutes
 
 
 @dataclass

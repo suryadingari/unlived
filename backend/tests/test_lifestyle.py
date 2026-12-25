@@ -172,4 +172,4 @@ def test_protected_routes(client):
             url = path.replace("{weekday}", "0").replace("{item_id}", "1")
             assert client.request(method, url).status_code == 401
             count += 1
-    assert count == 17
+    assert count == 19  # Includes both protected activity operations

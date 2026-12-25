@@ -74,7 +74,9 @@ until chart and graph features have data.
   A stale revision requires reloading and reviewing the current draft. Unsaved
   changes are not merged. Active tasks support status, criteria, estimates,
   milestone assignment and prerequisite edits. Archives are read-only.
-- Planner, journal, digital twin, debt, simulator, future self, recovery and
+- [Activity Journal and Procrastination Debt](ACTIVITY.md) share the authenticated
+  activity report. Manual entries update the goal and the debt view.
+- Planner, digital twin, simulator, future self, recovery and
   analytics are marked coming soon. Voice and rescue controls reserve space.
   Notification and autonomy settings persist, but there is no delivery or
   autonomous execution. No synthetic activity or predictions are shown.

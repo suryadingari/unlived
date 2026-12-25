@@ -151,53 +151,73 @@ browser suite passed 6/6 on rerun after an initial timeout.
 
 ### Activity tracking
 
-- [ ] Manual activity logging.
+Verification on 2026-12-26
+
+- PostgreSQL upgraded from 7333a3982aa3 to 50b0757dac02. Alembic check
+  reported no changes and current confirmed head. Downgrade was not run.
+- Backend suite passed 175 tests. After adding typed report responses and
+  linked block minutes, all nine activity tests passed again.
+- Chrome passed seven tests including delay, debt and recovery. Temporary
+  servers required manual shutdown. TypeScript, Vite and ESLint passed.
+- Publication replay passed all nine activity tests, including the scheduled
+  two-delay scenario with one possible signal and full recovery.
+- Initial failures exposed an ambiguous owner filter, an incorrect test
+  response path and an outdated protected route count. All were corrected.
+
+[Manual logging and debt demonstration](ACTIVITY.md) covers the API and web
+workflow. Detection uses explicit reasons and counts repeated delays. Root
+causes are user selections, not inferred diagnoses. Schedule adherence here
+covers elapsed minutes and logging coverage. Deadline feasibility and
+discretionary time analysis remain open. Activity records supply completion,
+signal and workload history without separate derived tables.
+
+- [x] Manual activity logging.
 - [ ] Natural language activity logging.
 - [ ] Voice-based activity logging.
-- [ ] Task completion and partial completion.
-- [ ] Actual time spent.
-- [ ] Planned versus actual activity comparison.
-- [ ] Postponed and missed tasks.
+- [x] Task completion and partial completion.
+- [x] Actual time spent.
+- [x] Planned versus actual activity comparison.
+- [x] Postponed and missed tasks.
 - [ ] User confirmation for ambiguous updates.
 
 ### Procrastination detection
 
 Analyze:
 
-- [ ] Schedule adherence.
-- [ ] Task completion rates.
-- [ ] Repeated postponement.
-- [ ] Workload deficits.
+- [x] Schedule adherence.
+- [x] Task completion rates.
+- [x] Repeated postponement.
+- [x] Workload deficits.
 - [ ] Discretionary time deviations.
 - [ ] Deadline risk.
 
-- [ ] Do not automatically classify illness, legitimate rest, external commitments or unrealistic schedules as procrastination.
+- [x] Do not automatically classify illness, legitimate rest, external commitments or unrealistic schedules as procrastination.
 
 ### Root cause identification
 
 Identify possible causes through contextual analysis and user interaction:
 
-- [ ] Task confusion.
-- [ ] Lack of knowledge.
-- [ ] Missing resources.
-- [ ] Overwhelming workload.
-- [ ] Distractions.
-- [ ] Low motivation.
-- [ ] Unrealistic planning.
-- [ ] External interruptions.
+- [x] Task confusion.
+- [x] Lack of knowledge.
+- [x] Missing resources.
+- [x] Overwhelming workload.
+- [x] Distractions.
+- [x] Low motivation.
+- [x] Unrealistic planning.
+- [x] External interruptions.
 
-- [ ] Do not invent psychological diagnoses.
+- [x] Do not invent psychological diagnoses.
 
 ### Procrastination Debt
 
-- [ ] Calculate accumulated unfinished workload using task effort and completion records.
+- [x] Calculate accumulated unfinished workload using task effort and completion records.
 
 Show:
 
-- [ ] Daily workload debt.
-- [ ] Accumulated debt.
-- [ ] Debt trends.
-- [ ] Recovery requirements.
+- [x] Daily workload debt.
+- [x] Accumulated debt.
+- [x] Debt trends.
+- [x] Recovery requirements.
 - [ ] Impact on deadlines.
 
 ### Domino Effect
@@ -417,7 +437,7 @@ Plan database models for:
 - [x] task_dependencies
 - [x] daily_schedules
 - [x] schedule_items
-- [ ] activity_logs
+- [x] activity_logs
 - [ ] task_completions
 - [ ] procrastination_events
 - [ ] workload_debt
@@ -449,10 +469,10 @@ Future modules are navigation placeholders. Charts and React Flow are deferred.
 - [x] Dashboard.
 - [x] My Goals.
 - [ ] Daily Planner.
-- [ ] Activity Journal.
+- [x] Activity Journal.
 - [ ] Future Simulator.
 - [ ] Goal Digital Twin.
-- [ ] Procrastination Debt.
+- [x] Procrastination Debt.
 - [ ] Future Self.
 - [ ] AI Recovery Agent.
 - [ ] Behaviour Analytics.
@@ -492,11 +512,12 @@ change was needed at Alembic head `1d95a8e5bcff`. The dependency bound is
 separate from shared capacity and actual scheduling.
 
 - [x] Intelligent scheduling.
-- [ ] Activity tracking.
-- [ ] Planned versus actual analysis.
-- [ ] Procrastination detection.
-- [ ] Root cause identification.
-- [ ] Procrastination Debt.
+- [x] Manual activity tracking.
+- [ ] Natural language and voice activity tracking.
+- [x] Planned versus actual analysis.
+- [x] Procrastination detection.
+- [x] Root cause identification.
+- [x] Procrastination Debt.
 - [ ] Domino Effect.
 
 ### Consequence analysis and recovery
@@ -543,7 +564,7 @@ Evaluate using reproducible synthetic scenarios and automated tests:
 - [x] Goal decomposition validity.
 - [x] Dependency correctness.
 - [x] Scheduling feasibility.
-- [ ] Procrastination detection.
+- [x] Procrastination detection.
 - [ ] Consequence forecast correctness.
 - [ ] Agent tool execution success.
 - [ ] Projected workload deficit reduction.

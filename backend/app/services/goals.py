@@ -40,7 +40,8 @@ def commit(db, goal):
 
 def progress(tasks):
     effort = sum(t.estimated_minutes for t in tasks)
-    done = sum(t.estimated_minutes for t in tasks if getattr(t, "status", None) == "completed")
+    done = sum(t.estimated_minutes if getattr(t, "status", None) == "completed"
+               else getattr(t, "credited_minutes", 0) for t in tasks)
     return Progress(estimated_minutes=effort, completed_minutes=done,
                     progress_percent=round(100 * done / effort, 2) if effort else 0)
 
@@ -164,6 +165,9 @@ def put_item(db, goal, model, data, key=None):
     if model is Task:
         require(db.get(Milestone, (goal.id, data.milestone_key)) is not None,
                 "Unknown milestone", 422)
+        if not creating:
+            item.credited_minutes = (min(item.credited_minutes, data.estimated_minutes - 1)
+                                     if data.status == "in_progress" else 0)
     for field, value in data.model_dump(exclude={"requires"}).items():
         setattr(item, field, value)
     db.add(item)

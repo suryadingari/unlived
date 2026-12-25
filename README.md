@@ -26,6 +26,7 @@ In a [reproducible three-goal example](docs/INTELLIGENT_SCHEDULER.md#reproducibl
 | Surface | Implemented |
 | --- | --- |
 | Web and API | Registration, sign-in, profile, routines, preferences, commitments, goal creation, manual or AI-assisted plans, draft editing, activation, progress and archival |
+| Web and API | [Activity Journal and debt](docs/ACTIVITY.md), task progress, planned versus actual time, self-reported obstacles and recovery targets |
 | Web | Dashboard foundation, theme switching and responsive layouts |
 | API | Goal Digital Twin, cycle checks, topological order, critical paths, float and downstream impact |
 | API | Multi-goal scheduling, feasibility, focus sessions, breaks, draft review, edits, locks, confirmation and regeneration |
@@ -168,8 +169,8 @@ The following capabilities are planned. The [implementation checklist](docs/PROG
 | Area | Planned capabilities |
 | --- | --- |
 | Planning workspace | Interactive dependency graph, critical path visualization and calendar review in the web app |
-| Activity and adherence | Activity Journal, partial completion, planned versus actual time, postponement patterns and root cause review |
-| Consequence analysis | Procrastination Debt, Domino Effect, scenario comparisons and hypothetical Future Self projections |
+| Activity and adherence | Natural language and voice logging, discretionary time analysis and guided root cause review |
+| Consequence analysis | Domino Effect, scenario comparisons and hypothetical Future Self projections |
 | Recovery | Approval-aware LangGraph Recovery Agent, verified tools, Rescue Me, behavioral memory and constructive feedback |
 | Voice and insights | Saaras transcription, Bulbul speech synthesis, multilingual commands, analytics and notifications |
 | Production readiness | Session hardening, accessibility, broader browser coverage, agent evaluation and deployment |

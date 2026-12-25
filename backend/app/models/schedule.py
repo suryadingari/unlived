@@ -40,6 +40,7 @@ class ScheduleItem(Timestamps, Base):
         ForeignKeyConstraint(["schedule_id", "user_id"], ["daily_schedules.id", "daily_schedules.user_id"]),
         ForeignKeyConstraint(["goal_id", "user_id"], ["goals.id", "goals.user_id"]),
         ForeignKeyConstraint(["goal_id", "task_key"], ["tasks.goal_id", "tasks.key"]),
+        UniqueConstraint("id", "user_id", "goal_id", "task_key", name="uq_item_activity"),
         Index("ix_item_schedule", "schedule_id"),
         Index("ix_item_owner_time", "user_id", "active", "end_at"),
         Index("ix_item_task", "goal_id", "task_key"),

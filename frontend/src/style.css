@@ -756,3 +756,42 @@ summary {
     transition: none !important;
   }
 }
+
+.journal,
+.journalGrid,
+.journalGrid > div,
+.journal form {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.journalGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
+}
+.journal .panel {
+  min-width: 0;
+}
+.journal article {
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.journal p {
+  margin: 0.5rem 0;
+  color: var(--muted);
+}
+.journal h2 {
+  margin: 0;
+  color: var(--accent);
+}
+.journal label {
+  display: grid;
+  min-width: 0;
+  gap: 0.45rem;
+}
+.journal select {
+  min-width: 0;
+  width: 100%;
+}

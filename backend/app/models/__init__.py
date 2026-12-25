@@ -1,3 +1,4 @@
+from .activity import Activity
 from .schedule import DailySchedule, ScheduleItem
 from .goal import Goal, Milestone, Task, TaskDependency
 from .user import User

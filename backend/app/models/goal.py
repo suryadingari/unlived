@@ -52,12 +52,14 @@ class Task(PlanItem, Base):
     __tablename__ = "tasks"
     __table_args__ = (
         ForeignKeyConstraint(["goal_id", "milestone_key"], ["milestones.goal_id", "milestones.key"]),
+        CheckConstraint("credited_minutes BETWEEN 0 AND estimated_minutes", name="task_credit"),
         Index("ix_task_milestone", "goal_id", "milestone_key"),
         CheckConstraint("estimated_minutes > 0 AND sequence > 0", name="task_effort_order"),
         CheckConstraint("priority BETWEEN 1 AND 5", name="task_priority"),
         CheckConstraint("status IN ('pending','in_progress','completed')", name="task_state"),
     )
     milestone_key: Mapped[str] = mapped_column(String(48))
+    credited_minutes: Mapped[int] = mapped_column(server_default="0")
     estimated_minutes: Mapped[int]
     priority: Mapped[int]
     status: Mapped[str] = mapped_column(default="pending")

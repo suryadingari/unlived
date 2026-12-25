@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.activity import router as activity_router
 from app.api.schedules import router as schedules_router
 from app.api.digital_twin import router as twin_router
 from app.api.goals import router as goals_router
@@ -34,6 +35,7 @@ app.add_middleware(
 
 
 app.include_router(auth_router)
+app.include_router(activity_router)
 app.include_router(goals_router)
 app.include_router(twin_router)
 app.include_router(schedules_router)

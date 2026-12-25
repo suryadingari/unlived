@@ -46,7 +46,7 @@ def connection(monkeypatch):
             "ALTER TABLE fixed_commitments ALTER COLUMN id SET DEFAULT nextval('test_commitment_ids')"
         )
         for table in ("goals", "milestones", "tasks", "task_dependencies",
-                      "daily_schedules", "schedule_items"):
+                      "daily_schedules", "schedule_items", "activity_logs"):
             conn.exec_driver_sql(
                 f"CREATE TEMP TABLE {table} (LIKE public.{table} INCLUDING DEFAULTS "
                 "INCLUDING CONSTRAINTS INCLUDING INDEXES)"
